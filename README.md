@@ -4,7 +4,7 @@ Research materials for an evaluation of vessel classification from underwater ac
 
 ## Quick start for an examiner
 
-1. Open [`paper/ICACCP_2027_Research_Draft.docx`](paper/ICACCP_2027_Research_Draft.docx) for the current paper draft.
+1. Open [`paper/Underwater_Acoustic_Research_Final.pdf`](paper/Underwater_Acoustic_Research_Final.pdf) for the latest paper provided by the author.
 2. Review [`figures/evaluation_workflow.png`](figures/evaluation_workflow.png) for the experiment pipeline.
 3. Read [`reports/full_data_reanalysis_report.md`](reports/full_data_reanalysis_report.md) for the detailed protocol and findings.
 4. Use [`PRESENTATION_GUIDE.md`](PRESENTATION_GUIDE.md) for a short explanation of the work.
@@ -43,12 +43,12 @@ The scripts and result files are in [`package/`](package/). They were developed 
 - DeepShip recording-grouped folds are not vessel-disjoint because complete vessel identifiers were unavailable.
 - External evaluation is more stringent, but scores are substantially lower than internal scores; domain shift is material.
 - No mitigation method is established by the noise sensitivity test.
-- This manuscript is a **research draft**, not a final conference submission. It still needs author/coauthor review, venue-specific Springer template and proceedings confirmation, author details, and final visual/layout checks. Similarity and AI-detector scans have not been performed; no detector score or plagiarism-free certification is claimed.
+- The uploaded paper is the author's final research-paper version for this project. Before conference submission, still confirm venue-specific Springer template and proceedings details, author information/approval, and compliance checks. Similarity and AI-detector scans have not been performed; no detector score or plagiarism-free certification is claimed.
 - The conference's publication arrangement must be confirmed with organizers. Inclusion in Springer proceedings should not be treated as guaranteed until confirmed.
 
 ## Repository contents
 
-- `paper/`: current manuscript draft
+- `paper/`: latest paper PDF provided by the author
 - `figures/`: experiment workflow
 - `results/`: full result JSON files
 - `reports/`: analysis, readiness, and submission planning
