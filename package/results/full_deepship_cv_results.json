@@ -1,0 +1,3447 @@
+{
+  "experiment": "Full DeepShip recording-disjoint five-fold CV",
+  "source": "User-uploaded archive matching Kaggle deku14all1/deepship v1 manifest; license listed Unknown",
+  "seed": 42,
+  "folds": 5,
+  "classes": [
+    "Cargo",
+    "Passenger",
+    "Tanker",
+    "Tug"
+  ],
+  "recordings": 609,
+  "segments": 5295,
+  "segments_per_recording_max": 10,
+  "feature_recipe": "Mono 22050 Hz, evenly spaced non-overlapping 5-second crops (up to 10/recording); pooled mean/std of 39 MFCC+delta+delta2 and 128 log-mel bands (334 features).",
+  "split": "StratifiedGroupKFold grouped by source recording path; all segments from one WAV remain in one fold. Vessel IDs are incomplete, especially Tanker and Tug; this is recording-disjoint, not vessel-disjoint.",
+  "models": {
+    "Random Forest": {
+      "folds": {
+        "1": {
+          "segment": {
+            "accuracy_pct": 64.6284,
+            "macro_f1_pct": 60.0845,
+            "confusion_matrix": [
+              [
+                42,
+                43,
+                125,
+                10
+              ],
+              [
+                0,
+                258,
+                56,
+                13
+              ],
+              [
+                21,
+                57,
+                297,
+                1
+              ],
+              [
+                5,
+                41,
+                4,
+                90
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6176470588235294,
+                "recall": 0.19090909090909092,
+                "f1-score": 0.2916666666666667,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6466165413533834,
+                "recall": 0.7889908256880734,
+                "f1-score": 0.7107438016528925,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6161825726141079,
+                "recall": 0.7898936170212766,
+                "f1-score": 0.6923076923076923,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.7894736842105263,
+                "recall": 0.6428571428571429,
+                "f1-score": 0.7086614173228346,
+                "support": 140.0
+              },
+              "accuracy": 0.6462841015992474,
+              "macro avg": {
+                "precision": 0.6674799642503868,
+                "recall": 0.6031626691188959,
+                "f1-score": 0.6008448944875215,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6486706726774327,
+                "recall": 0.6462841015992474,
+                "f1-score": 0.6172155978739904,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 72.1311,
+            "macro_f1_pct": 68.0938,
+            "confusion_matrix": [
+              [
+                5,
+                3,
+                14,
+                0
+              ],
+              [
+                0,
+                31,
+                6,
+                1
+              ],
+              [
+                1,
+                6,
+                41,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                11
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8333333333333334,
+                "recall": 0.22727272727272727,
+                "f1-score": 0.35714285714285715,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7380952380952381,
+                "recall": 0.8157894736842105,
+                "f1-score": 0.775,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.6612903225806451,
+                "recall": 0.8541666666666666,
+                "f1-score": 0.7454545454545455,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.9166666666666666,
+                "recall": 0.7857142857142857,
+                "f1-score": 0.8461538461538461,
+                "support": 14.0
+              },
+              "accuracy": 0.7213114754098361,
+              "macro avg": {
+                "precision": 0.7873463901689708,
+                "recall": 0.6707357883344724,
+                "f1-score": 0.6809378121878122,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7455427967062023,
+                "recall": 0.7213114754098361,
+                "f1-score": 0.6961894662714334,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "2": {
+          "segment": {
+            "accuracy_pct": 59.6391,
+            "macro_f1_pct": 55.5653,
+            "confusion_matrix": [
+              [
+                65,
+                31,
+                113,
+                11
+              ],
+              [
+                1,
+                236,
+                60,
+                30
+              ],
+              [
+                7,
+                100,
+                269,
+                0
+              ],
+              [
+                3,
+                54,
+                15,
+                58
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8552631578947368,
+                "recall": 0.29545454545454547,
+                "f1-score": 0.4391891891891892,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.5605700712589073,
+                "recall": 0.7217125382262997,
+                "f1-score": 0.6310160427807486,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.5886214442013129,
+                "recall": 0.7154255319148937,
+                "f1-score": 0.6458583433373349,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.5858585858585859,
+                "recall": 0.4461538461538462,
+                "f1-score": 0.5065502183406113,
+                "support": 130.0
+              },
+              "accuracy": 0.5963912630579298,
+              "macro avg": {
+                "precision": 0.6475783148033858,
+                "recall": 0.5446866154373963,
+                "f1-score": 0.555653448411971,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.6352778606076113,
+                "recall": 0.5963912630579298,
+                "f1-score": 0.5808719212630996,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 64.4628,
+            "macro_f1_pct": 59.0865,
+            "confusion_matrix": [
+              [
+                6,
+                2,
+                13,
+                1
+              ],
+              [
+                0,
+                30,
+                4,
+                4
+              ],
+              [
+                0,
+                13,
+                35,
+                0
+              ],
+              [
+                0,
+                5,
+                1,
+                7
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 1.0,
+                "recall": 0.2727272727272727,
+                "f1-score": 0.42857142857142855,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.6,
+                "recall": 0.7894736842105263,
+                "f1-score": 0.6818181818181818,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.660377358490566,
+                "recall": 0.7291666666666666,
+                "f1-score": 0.693069306930693,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.5833333333333334,
+                "recall": 0.5384615384615384,
+                "f1-score": 0.56,
+                "support": 13.0
+              },
+              "accuracy": 0.6446280991735537,
+              "macro avg": {
+                "precision": 0.7109276729559749,
+                "recall": 0.582457290516501,
+                "f1-score": 0.5908647293300758,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.6948879879411611,
+                "recall": 0.6446280991735537,
+                "f1-score": 0.6271486700027736,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "3": {
+          "segment": {
+            "accuracy_pct": 65.0988,
+            "macro_f1_pct": 63.5958,
+            "confusion_matrix": [
+              [
+                75,
+                20,
+                116,
+                9
+              ],
+              [
+                6,
+                224,
+                90,
+                7
+              ],
+              [
+                8,
+                60,
+                304,
+                4
+              ],
+              [
+                1,
+                45,
+                5,
+                89
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8333333333333334,
+                "recall": 0.3409090909090909,
+                "f1-score": 0.4838709677419355,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6418338108882522,
+                "recall": 0.6850152905198776,
+                "f1-score": 0.6627218934911243,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.5902912621359223,
+                "recall": 0.8085106382978723,
+                "f1-score": 0.6823793490460157,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.8165137614678899,
+                "recall": 0.6357142857142857,
+                "f1-score": 0.714859437751004,
+                "support": 140.0
+              },
+              "accuracy": 0.6509877704609596,
+              "macro avg": {
+                "precision": 0.7204930419563496,
+                "recall": 0.6175373263602816,
+                "f1-score": 0.6359579120075198,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6862412329843868,
+                "recall": 0.6509877704609596,
+                "f1-score": 0.6395264615251797,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 69.6721,
+            "macro_f1_pct": 69.8307,
+            "confusion_matrix": [
+              [
+                8,
+                1,
+                13,
+                0
+              ],
+              [
+                0,
+                27,
+                11,
+                0
+              ],
+              [
+                2,
+                7,
+                39,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                11
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8,
+                "recall": 0.36363636363636365,
+                "f1-score": 0.5,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7105263157894737,
+                "recall": 0.7105263157894737,
+                "f1-score": 0.7105263157894737,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.6190476190476191,
+                "recall": 0.8125,
+                "f1-score": 0.7027027027027027,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 1.0,
+                "recall": 0.7857142857142857,
+                "f1-score": 0.88,
+                "support": 14.0
+              },
+              "accuracy": 0.6967213114754098,
+              "macro avg": {
+                "precision": 0.7823934837092732,
+                "recall": 0.6680942412850307,
+                "f1-score": 0.6983072546230441,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7238875878220141,
+                "recall": 0.6967213114754098,
+                "f1-score": 0.688932210899424,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "4": {
+          "segment": {
+            "accuracy_pct": 62.868,
+            "macro_f1_pct": 59.7607,
+            "confusion_matrix": [
+              [
+                62,
+                55,
+                88,
+                5
+              ],
+              [
+                3,
+                225,
+                65,
+                34
+              ],
+              [
+                33,
+                55,
+                287,
+                1
+              ],
+              [
+                7,
+                42,
+                3,
+                88
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5904761904761905,
+                "recall": 0.29523809523809524,
+                "f1-score": 0.39365079365079364,
+                "support": 210.0
+              },
+              "Passenger": {
+                "precision": 0.596816976127321,
+                "recall": 0.6880733944954128,
+                "f1-score": 0.6392045454545454,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6478555304740407,
+                "recall": 0.7632978723404256,
+                "f1-score": 0.7008547008547008,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6875,
+                "recall": 0.6285714285714286,
+                "f1-score": 0.6567164179104478,
+                "support": 140.0
+              },
+              "accuracy": 0.6286799620132953,
+              "macro avg": {
+                "precision": 0.630662174269388,
+                "recall": 0.5937951976613405,
+                "f1-score": 0.5976066144676219,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.6258336473427096,
+                "recall": 0.6286799620132953,
+                "f1-score": 0.6145757066088634,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 72.7273,
+            "macro_f1_pct": 69.0595,
+            "confusion_matrix": [
+              [
+                7,
+                5,
+                9,
+                0
+              ],
+              [
+                0,
+                30,
+                5,
+                3
+              ],
+              [
+                3,
+                5,
+                40,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                11
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.7,
+                "recall": 0.3333333333333333,
+                "f1-score": 0.45161290322580644,
+                "support": 21.0
+              },
+              "Passenger": {
+                "precision": 0.6976744186046512,
+                "recall": 0.7894736842105263,
+                "f1-score": 0.7407407407407407,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.7407407407407407,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.7843137254901961,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.7857142857142857,
+                "recall": 0.7857142857142857,
+                "f1-score": 0.7857142857142857,
+                "support": 14.0
+              },
+              "accuracy": 0.7272727272727273,
+              "macro avg": {
+                "precision": 0.7310323612649194,
+                "recall": 0.6854636591478697,
+                "f1-score": 0.6905954137927572,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.7253486236572918,
+                "recall": 0.7272727272727273,
+                "f1-score": 0.7130502309042933,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "5": {
+          "segment": {
+            "accuracy_pct": 65.6632,
+            "macro_f1_pct": 61.0159,
+            "confusion_matrix": [
+              [
+                51,
+                30,
+                132,
+                7
+              ],
+              [
+                8,
+                256,
+                43,
+                20
+              ],
+              [
+                10,
+                57,
+                306,
+                3
+              ],
+              [
+                1,
+                48,
+                6,
+                85
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.7285714285714285,
+                "recall": 0.2318181818181818,
+                "f1-score": 0.35172413793103446,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6547314578005116,
+                "recall": 0.7828746177370031,
+                "f1-score": 0.713091922005571,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6283367556468172,
+                "recall": 0.8138297872340425,
+                "f1-score": 0.709154113557358,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.7391304347826086,
+                "recall": 0.6071428571428571,
+                "f1-score": 0.6666666666666666,
+                "support": 140.0
+              },
+              "accuracy": 0.6566321730950141,
+              "macro avg": {
+                "precision": 0.6876925192003416,
+                "recall": 0.6089163609830212,
+                "f1-score": 0.6101592100401575,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6717928334706021,
+                "recall": 0.6566321730950141,
+                "f1-score": 0.6307955304530096,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 69.9187,
+            "macro_f1_pct": 65.6745,
+            "confusion_matrix": [
+              [
+                6,
+                1,
+                15,
+                0
+              ],
+              [
+                1,
+                30,
+                5,
+                3
+              ],
+              [
+                0,
+                8,
+                40,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                10
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8571428571428571,
+                "recall": 0.2727272727272727,
+                "f1-score": 0.41379310344827586,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.6976744186046512,
+                "recall": 0.7692307692307693,
+                "f1-score": 0.7317073170731707,
+                "support": 39.0
+              },
+              "Tanker": {
+                "precision": 0.6666666666666666,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.7407407407407407,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.7692307692307693,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7407407407407407,
+                "support": 14.0
+              },
+              "accuracy": 0.6991869918699187,
+              "macro avg": {
+                "precision": 0.747678677911236,
+                "recall": 0.6473942723942725,
+                "f1-score": 0.656745475500732,
+                "support": 123.0
+              },
+              "weighted avg": {
+                "precision": 0.7222412679020733,
+                "recall": 0.6991869918699187,
+                "f1-score": 0.6793980452653793,
+                "support": 123.0
+              }
+            }
+          }
+        }
+      },
+      "overall_oof_segment_metrics": {
+        "accuracy_pct": 63.5883,
+        "macro_f1_pct": 60.1131,
+        "confusion_matrix": [
+          [
+            295,
+            179,
+            574,
+            42
+          ],
+          [
+            18,
+            1199,
+            314,
+            104
+          ],
+          [
+            79,
+            329,
+            1463,
+            9
+          ],
+          [
+            17,
+            230,
+            33,
+            410
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.7212713936430318,
+            "recall": 0.2706422018348624,
+            "f1-score": 0.3935957304869913,
+            "support": 1090.0
+          },
+          "Passenger": {
+            "precision": 0.6189984512132163,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.6713325867861142,
+            "support": 1635.0
+          },
+          "Tanker": {
+            "precision": 0.6136744966442953,
+            "recall": 0.7781914893617021,
+            "f1-score": 0.6862101313320825,
+            "support": 1880.0
+          },
+          "Tug": {
+            "precision": 0.7256637168141593,
+            "recall": 0.5942028985507246,
+            "f1-score": 0.6533864541832669,
+            "support": 690.0
+          },
+          "accuracy": 0.6358829084041548,
+          "macro avg": {
+            "precision": 0.6699020145786757,
+            "recall": 0.5940924807701555,
+            "f1-score": 0.6011312256971137,
+            "support": 5295.0
+          },
+          "weighted avg": {
+            "precision": 0.6520612474216352,
+            "recall": 0.6358829084041548,
+            "f1-score": 0.6171028944130097,
+            "support": 5295.0
+          }
+        }
+      },
+      "overall_oof_recording_metrics": {
+        "accuracy_pct": 69.7865,
+        "macro_f1_pct": 66.4037,
+        "confusion_matrix": [
+          [
+            32,
+            12,
+            64,
+            1
+          ],
+          [
+            1,
+            148,
+            31,
+            11
+          ],
+          [
+            6,
+            39,
+            195,
+            0
+          ],
+          [
+            0,
+            17,
+            2,
+            50
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.8205128205128205,
+            "recall": 0.29357798165137616,
+            "f1-score": 0.43243243243243246,
+            "support": 109.0
+          },
+          "Passenger": {
+            "precision": 0.6851851851851852,
+            "recall": 0.774869109947644,
+            "f1-score": 0.7272727272727273,
+            "support": 191.0
+          },
+          "Tanker": {
+            "precision": 0.6678082191780822,
+            "recall": 0.8125,
+            "f1-score": 0.7330827067669173,
+            "support": 240.0
+          },
+          "Tug": {
+            "precision": 0.8064516129032258,
+            "recall": 0.7246376811594203,
+            "f1-score": 0.7633587786259542,
+            "support": 69.0
+          },
+          "accuracy": 0.6978653530377669,
+          "macro avg": {
+            "precision": 0.7449894594448285,
+            "recall": 0.6513961931896102,
+            "f1-score": 0.6640366612745078,
+            "support": 609.0
+          },
+          "weighted avg": {
+            "precision": 0.7162978681433991,
+            "recall": 0.6978653530377669,
+            "f1-score": 0.6808798545048884,
+            "support": 609.0
+          }
+        }
+      }
+    },
+    "Extra Trees": {
+      "folds": {
+        "1": {
+          "segment": {
+            "accuracy_pct": 63.6877,
+            "macro_f1_pct": 60.422,
+            "confusion_matrix": [
+              [
+                46,
+                36,
+                128,
+                10
+              ],
+              [
+                6,
+                247,
+                62,
+                12
+              ],
+              [
+                19,
+                67,
+                287,
+                3
+              ],
+              [
+                5,
+                29,
+                9,
+                97
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6052631578947368,
+                "recall": 0.20909090909090908,
+                "f1-score": 0.3108108108108108,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6517150395778364,
+                "recall": 0.7553516819571865,
+                "f1-score": 0.6997167138810199,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.5905349794238683,
+                "recall": 0.7632978723404256,
+                "f1-score": 0.665893271461717,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.7950819672131147,
+                "recall": 0.6928571428571428,
+                "f1-score": 0.7404580152671756,
+                "support": 140.0
+              },
+              "accuracy": 0.6368767638758231,
+              "macro avg": {
+                "precision": 0.6606487860273891,
+                "recall": 0.6051494015614161,
+                "f1-score": 0.6042197028551808,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6393427472737583,
+                "recall": 0.6368767638758231,
+                "f1-score": 0.6126300432967846,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 72.1311,
+            "macro_f1_pct": 68.1131,
+            "confusion_matrix": [
+              [
+                5,
+                3,
+                14,
+                0
+              ],
+              [
+                0,
+                32,
+                5,
+                1
+              ],
+              [
+                1,
+                7,
+                40,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                11
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8333333333333334,
+                "recall": 0.22727272727272727,
+                "f1-score": 0.35714285714285715,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7272727272727273,
+                "recall": 0.8421052631578947,
+                "f1-score": 0.7804878048780488,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.6666666666666666,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.7407407407407407,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.9166666666666666,
+                "recall": 0.7857142857142857,
+                "f1-score": 0.8461538461538461,
+                "support": 14.0
+              },
+              "accuracy": 0.7213114754098361,
+              "macro avg": {
+                "precision": 0.7859848484848484,
+                "recall": 0.6721064023695602,
+                "f1-score": 0.6811313122288732,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7442871336313959,
+                "recall": 0.7213114754098361,
+                "f1-score": 0.696044170854247,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "2": {
+          "segment": {
+            "accuracy_pct": 58.7844,
+            "macro_f1_pct": 54.4533,
+            "confusion_matrix": [
+              [
+                63,
+                26,
+                117,
+                14
+              ],
+              [
+                0,
+                241,
+                55,
+                31
+              ],
+              [
+                12,
+                104,
+                258,
+                2
+              ],
+              [
+                4,
+                53,
+                16,
+                57
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.7974683544303798,
+                "recall": 0.2863636363636364,
+                "f1-score": 0.4214046822742475,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.5683962264150944,
+                "recall": 0.7370030581039755,
+                "f1-score": 0.6418109187749668,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.57847533632287,
+                "recall": 0.6861702127659575,
+                "f1-score": 0.6277372262773723,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.5480769230769231,
+                "recall": 0.43846153846153846,
+                "f1-score": 0.48717948717948717,
+                "support": 130.0
+              },
+              "accuracy": 0.5878442545109211,
+              "macro avg": {
+                "precision": 0.6231042100613169,
+                "recall": 0.536999611423777,
+                "f1-score": 0.5445330786265185,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.6173459928488305,
+                "recall": 0.5878442545109211,
+                "f1-score": 0.5716464681418556,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 61.9835,
+            "macro_f1_pct": 56.3965,
+            "confusion_matrix": [
+              [
+                5,
+                2,
+                14,
+                1
+              ],
+              [
+                0,
+                28,
+                6,
+                4
+              ],
+              [
+                0,
+                13,
+                35,
+                0
+              ],
+              [
+                0,
+                4,
+                2,
+                7
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 1.0,
+                "recall": 0.22727272727272727,
+                "f1-score": 0.37037037037037035,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.5957446808510638,
+                "recall": 0.7368421052631579,
+                "f1-score": 0.6588235294117647,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.6140350877192983,
+                "recall": 0.7291666666666666,
+                "f1-score": 0.6666666666666666,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.5833333333333334,
+                "recall": 0.5384615384615384,
+                "f1-score": 0.56,
+                "support": 13.0
+              },
+              "accuracy": 0.6198347107438017,
+              "macro avg": {
+                "precision": 0.6982782754759239,
+                "recall": 0.5579357594160226,
+                "f1-score": 0.5639651416122005,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.6751678960016535,
+                "recall": 0.6198347107438017,
+                "f1-score": 0.5988714236842579,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "3": {
+          "segment": {
+            "accuracy_pct": 63.7817,
+            "macro_f1_pct": 62.3179,
+            "confusion_matrix": [
+              [
+                70,
+                20,
+                121,
+                9
+              ],
+              [
+                3,
+                222,
+                96,
+                6
+              ],
+              [
+                11,
+                64,
+                298,
+                3
+              ],
+              [
+                3,
+                43,
+                6,
+                88
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8045977011494253,
+                "recall": 0.3181818181818182,
+                "f1-score": 0.4560260586319218,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6361031518624641,
+                "recall": 0.6788990825688074,
+                "f1-score": 0.6568047337278107,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.5719769673704415,
+                "recall": 0.7925531914893617,
+                "f1-score": 0.6644370122630993,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.8301886792452831,
+                "recall": 0.6285714285714286,
+                "f1-score": 0.7154471544715447,
+                "support": 140.0
+              },
+              "accuracy": 0.6378174976481655,
+              "macro avg": {
+                "precision": 0.7107166249069035,
+                "recall": 0.6045513802028539,
+                "f1-score": 0.6231787397735941,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6738541672036923,
+                "recall": 0.6378174976481655,
+                "f1-score": 0.6256743170883898,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 66.3934,
+            "macro_f1_pct": 67.0104,
+            "confusion_matrix": [
+              [
+                8,
+                1,
+                13,
+                0
+              ],
+              [
+                0,
+                26,
+                12,
+                0
+              ],
+              [
+                1,
+                10,
+                37,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                10
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8888888888888888,
+                "recall": 0.36363636363636365,
+                "f1-score": 0.5161290322580645,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.6341463414634146,
+                "recall": 0.6842105263157895,
+                "f1-score": 0.6582278481012658,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.5967741935483871,
+                "recall": 0.7708333333333334,
+                "f1-score": 0.6727272727272727,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 1.0,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.8333333333333334,
+                "support": 14.0
+              },
+              "accuracy": 0.6639344262295082,
+              "macro avg": {
+                "precision": 0.7799523559751727,
+                "recall": 0.6332414843928003,
+                "f1-score": 0.6701043716049842,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7073629329630154,
+                "recall": 0.6639344262295082,
+                "f1-score": 0.6584022352057481,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "4": {
+          "segment": {
+            "accuracy_pct": 64.7673,
+            "macro_f1_pct": 61.2211,
+            "confusion_matrix": [
+              [
+                60,
+                56,
+                90,
+                4
+              ],
+              [
+                3,
+                232,
+                55,
+                37
+              ],
+              [
+                26,
+                51,
+                298,
+                1
+              ],
+              [
+                4,
+                43,
+                1,
+                92
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6451612903225806,
+                "recall": 0.2857142857142857,
+                "f1-score": 0.39603960396039606,
+                "support": 210.0
+              },
+              "Passenger": {
+                "precision": 0.6073298429319371,
+                "recall": 0.709480122324159,
+                "f1-score": 0.6544428772919605,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6711711711711712,
+                "recall": 0.7925531914893617,
+                "f1-score": 0.7268292682926829,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6865671641791045,
+                "recall": 0.6571428571428571,
+                "f1-score": 0.6715328467153284,
+                "support": 140.0
+              },
+              "accuracy": 0.647673314339981,
+              "macro avg": {
+                "precision": 0.6525573671511984,
+                "recall": 0.6112226141676659,
+                "f1-score": 0.612211149065092,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.6482055963456035,
+                "recall": 0.647673314339981,
+                "f1-score": 0.6310290039167606,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 73.5537,
+            "macro_f1_pct": 68.8476,
+            "confusion_matrix": [
+              [
+                7,
+                4,
+                10,
+                0
+              ],
+              [
+                0,
+                31,
+                4,
+                3
+              ],
+              [
+                3,
+                4,
+                41,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                10
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.7,
+                "recall": 0.3333333333333333,
+                "f1-score": 0.45161290322580644,
+                "support": 21.0
+              },
+              "Passenger": {
+                "precision": 0.7209302325581395,
+                "recall": 0.8157894736842105,
+                "f1-score": 0.7654320987654321,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.7454545454545455,
+                "recall": 0.8541666666666666,
+                "f1-score": 0.7961165048543689,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.7692307692307693,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7407407407407407,
+                "support": 14.0
+              },
+              "accuracy": 0.7355371900826446,
+              "macro avg": {
+                "precision": 0.7339038868108635,
+                "recall": 0.6793937969924813,
+                "f1-score": 0.688475561896587,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.7326148577542004,
+                "recall": 0.7355371900826446,
+                "f1-score": 0.7202830853240366,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "5": {
+          "segment": {
+            "accuracy_pct": 63.7817,
+            "macro_f1_pct": 59.3424,
+            "confusion_matrix": [
+              [
+                54,
+                20,
+                140,
+                6
+              ],
+              [
+                10,
+                256,
+                38,
+                23
+              ],
+              [
+                18,
+                64,
+                288,
+                6
+              ],
+              [
+                3,
+                52,
+                5,
+                80
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6352941176470588,
+                "recall": 0.24545454545454545,
+                "f1-score": 0.3540983606557377,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6530612244897959,
+                "recall": 0.7828746177370031,
+                "f1-score": 0.7121001390820584,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6114649681528662,
+                "recall": 0.7659574468085106,
+                "f1-score": 0.680047225501771,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6956521739130435,
+                "recall": 0.5714285714285714,
+                "f1-score": 0.6274509803921569,
+                "support": 140.0
+              },
+              "accuracy": 0.6378174976481655,
+              "macro avg": {
+                "precision": 0.648868121050691,
+                "recall": 0.5914287953571576,
+                "f1-score": 0.593424176407931,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6402802057044403,
+                "recall": 0.6378174976481655,
+                "f1-score": 0.6155214288501065,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 69.1057,
+            "macro_f1_pct": 64.3828,
+            "confusion_matrix": [
+              [
+                6,
+                0,
+                16,
+                0
+              ],
+              [
+                1,
+                31,
+                4,
+                3
+              ],
+              [
+                0,
+                9,
+                39,
+                0
+              ],
+              [
+                0,
+                4,
+                1,
+                9
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8571428571428571,
+                "recall": 0.2727272727272727,
+                "f1-score": 0.41379310344827586,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7045454545454546,
+                "recall": 0.7948717948717948,
+                "f1-score": 0.7469879518072289,
+                "support": 39.0
+              },
+              "Tanker": {
+                "precision": 0.65,
+                "recall": 0.8125,
+                "f1-score": 0.7222222222222222,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.75,
+                "recall": 0.6428571428571429,
+                "f1-score": 0.6923076923076923,
+                "support": 14.0
+              },
+              "accuracy": 0.6910569105691057,
+              "macro avg": {
+                "precision": 0.7404220779220779,
+                "recall": 0.6307390526140526,
+                "f1-score": 0.6438277424463548,
+                "support": 123.0
+              },
+              "weighted avg": {
+                "precision": 0.7157269559708586,
+                "recall": 0.6910569105691057,
+                "f1-score": 0.6715036809375475,
+                "support": 123.0
+              }
+            }
+          }
+        }
+      },
+      "overall_oof_segment_metrics": {
+        "accuracy_pct": 62.9651,
+        "macro_f1_pct": 59.6292,
+        "confusion_matrix": [
+          [
+            293,
+            158,
+            596,
+            43
+          ],
+          [
+            22,
+            1198,
+            306,
+            109
+          ],
+          [
+            86,
+            350,
+            1429,
+            15
+          ],
+          [
+            19,
+            220,
+            37,
+            414
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.6976190476190476,
+            "recall": 0.26880733944954127,
+            "f1-score": 0.3880794701986755,
+            "support": 1090.0
+          },
+          "Passenger": {
+            "precision": 0.6220145379023884,
+            "recall": 0.7327217125382263,
+            "f1-score": 0.6728447065431059,
+            "support": 1635.0
+          },
+          "Tanker": {
+            "precision": 0.6034628378378378,
+            "recall": 0.7601063829787233,
+            "f1-score": 0.6727871939736346,
+            "support": 1880.0
+          },
+          "Tug": {
+            "precision": 0.7125645438898451,
+            "recall": 0.6,
+            "f1-score": 0.6514555468135327,
+            "support": 690.0
+          },
+          "accuracy": 0.6296506137865912,
+          "macro avg": {
+            "precision": 0.6589152418122797,
+            "recall": 0.5904088587416227,
+            "f1-score": 0.5962917293822372,
+            "support": 5295.0
+          },
+          "weighted avg": {
+            "precision": 0.6427909729545412,
+            "recall": 0.6296506137865912,
+            "f1-score": 0.6114168025847602,
+            "support": 5295.0
+          }
+        }
+      },
+      "overall_oof_recording_metrics": {
+        "accuracy_pct": 68.6371,
+        "macro_f1_pct": 65.0021,
+        "confusion_matrix": [
+          [
+            31,
+            10,
+            67,
+            1
+          ],
+          [
+            1,
+            148,
+            31,
+            11
+          ],
+          [
+            5,
+            43,
+            192,
+            0
+          ],
+          [
+            0,
+            18,
+            4,
+            47
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.8378378378378378,
+            "recall": 0.28440366972477066,
+            "f1-score": 0.4246575342465753,
+            "support": 109.0
+          },
+          "Passenger": {
+            "precision": 0.6757990867579908,
+            "recall": 0.774869109947644,
+            "f1-score": 0.7219512195121951,
+            "support": 191.0
+          },
+          "Tanker": {
+            "precision": 0.6530612244897959,
+            "recall": 0.8,
+            "f1-score": 0.7191011235955056,
+            "support": 240.0
+          },
+          "Tug": {
+            "precision": 0.7966101694915254,
+            "recall": 0.6811594202898551,
+            "f1-score": 0.734375,
+            "support": 69.0
+          },
+          "accuracy": 0.6863711001642037,
+          "macro avg": {
+            "precision": 0.7408270796442875,
+            "recall": 0.6351080499905675,
+            "f1-score": 0.650021219338569,
+            "support": 609.0
+          },
+          "weighted avg": {
+            "precision": 0.7095283176807337,
+            "recall": 0.6863711001642037,
+            "f1-score": 0.6690254496266458,
+            "support": 609.0
+          }
+        }
+      }
+    },
+    "Scaled RBF-SVM": {
+      "folds": {
+        "1": {
+          "segment": {
+            "accuracy_pct": 65.0047,
+            "macro_f1_pct": 64.542,
+            "confusion_matrix": [
+              [
+                113,
+                19,
+                78,
+                10
+              ],
+              [
+                30,
+                231,
+                37,
+                29
+              ],
+              [
+                85,
+                35,
+                244,
+                12
+              ],
+              [
+                8,
+                26,
+                3,
+                103
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.4788135593220339,
+                "recall": 0.5136363636363637,
+                "f1-score": 0.4956140350877193,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.7427652733118971,
+                "recall": 0.7064220183486238,
+                "f1-score": 0.7241379310344828,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6740331491712708,
+                "recall": 0.648936170212766,
+                "f1-score": 0.6612466124661247,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6688311688311688,
+                "recall": 0.7357142857142858,
+                "f1-score": 0.7006802721088435,
+                "support": 140.0
+              },
+              "accuracy": 0.6500470366886171,
+              "macro avg": {
+                "precision": 0.6411107876590927,
+                "recall": 0.6511772094780098,
+                "f1-score": 0.6454197126742925,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.65408848085475,
+                "recall": 0.6500470366886171,
+                "f1-score": 0.6515072018345015,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 73.7705,
+            "macro_f1_pct": 72.5014,
+            "confusion_matrix": [
+              [
+                10,
+                3,
+                9,
+                0
+              ],
+              [
+                0,
+                33,
+                4,
+                1
+              ],
+              [
+                9,
+                3,
+                36,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                11
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5,
+                "recall": 0.45454545454545453,
+                "f1-score": 0.47619047619047616,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.8048780487804879,
+                "recall": 0.868421052631579,
+                "f1-score": 0.8354430379746836,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.7346938775510204,
+                "recall": 0.75,
+                "f1-score": 0.7422680412371134,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.9166666666666666,
+                "recall": 0.7857142857142857,
+                "f1-score": 0.8461538461538461,
+                "support": 14.0
+              },
+              "accuracy": 0.7377049180327869,
+              "macro avg": {
+                "precision": 0.7390596482495437,
+                "recall": 0.7146701982228298,
+                "f1-score": 0.7250138503890299,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7351147976183676,
+                "recall": 0.7377049180327869,
+                "f1-score": 0.7352298831538011,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "2": {
+          "segment": {
+            "accuracy_pct": 63.7227,
+            "macro_f1_pct": 61.5206,
+            "confusion_matrix": [
+              [
+                128,
+                13,
+                61,
+                18
+              ],
+              [
+                17,
+                193,
+                38,
+                79
+              ],
+              [
+                28,
+                69,
+                273,
+                6
+              ],
+              [
+                9,
+                34,
+                10,
+                77
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.7032967032967034,
+                "recall": 0.5818181818181818,
+                "f1-score": 0.6368159203980099,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6245954692556634,
+                "recall": 0.5902140672782875,
+                "f1-score": 0.6069182389937107,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.7146596858638743,
+                "recall": 0.726063829787234,
+                "f1-score": 0.7203166226912929,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.42777777777777776,
+                "recall": 0.5923076923076923,
+                "f1-score": 0.4967741935483871,
+                "support": 130.0
+              },
+              "accuracy": 0.6372269705603039,
+              "macro avg": {
+                "precision": 0.6175824090485047,
+                "recall": 0.6226009427978489,
+                "f1-score": 0.6152062439078502,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.6488994740434991,
+                "recall": 0.6372269705603039,
+                "f1-score": 0.6400583684061938,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 73.5537,
+            "macro_f1_pct": 69.9285,
+            "confusion_matrix": [
+              [
+                12,
+                1,
+                8,
+                1
+              ],
+              [
+                0,
+                30,
+                3,
+                5
+              ],
+              [
+                1,
+                8,
+                39,
+                0
+              ],
+              [
+                1,
+                3,
+                1,
+                8
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8571428571428571,
+                "recall": 0.5454545454545454,
+                "f1-score": 0.6666666666666666,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7142857142857143,
+                "recall": 0.7894736842105263,
+                "f1-score": 0.75,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.7647058823529411,
+                "recall": 0.8125,
+                "f1-score": 0.7878787878787878,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.5714285714285714,
+                "recall": 0.6153846153846154,
+                "f1-score": 0.5925925925925926,
+                "support": 13.0
+              },
+              "accuracy": 0.7355371900826446,
+              "macro avg": {
+                "precision": 0.7268907563025209,
+                "recall": 0.6907032112624217,
+                "f1-score": 0.6992845117845117,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.7449128411695256,
+                "recall": 0.7355371900826446,
+                "f1-score": 0.732963241227704,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "3": {
+          "segment": {
+            "accuracy_pct": 63.4995,
+            "macro_f1_pct": 63.9578,
+            "confusion_matrix": [
+              [
+                117,
+                11,
+                75,
+                17
+              ],
+              [
+                23,
+                211,
+                61,
+                32
+              ],
+              [
+                77,
+                55,
+                232,
+                12
+              ],
+              [
+                2,
+                20,
+                3,
+                115
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5342465753424658,
+                "recall": 0.5318181818181819,
+                "f1-score": 0.5330296127562643,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.7104377104377104,
+                "recall": 0.6452599388379205,
+                "f1-score": 0.6762820512820513,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6253369272237197,
+                "recall": 0.6170212765957447,
+                "f1-score": 0.6211512717536813,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6534090909090909,
+                "recall": 0.8214285714285714,
+                "f1-score": 0.7278481012658228,
+                "support": 140.0
+              },
+              "accuracy": 0.6349952963311383,
+              "macro avg": {
+                "precision": 0.6308575759782468,
+                "recall": 0.6538819921701047,
+                "f1-score": 0.6395777592644549,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6363606164175589,
+                "recall": 0.6349952963311383,
+                "f1-score": 0.6339250780171292,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 71.3115,
+            "macro_f1_pct": 71.9868,
+            "confusion_matrix": [
+              [
+                12,
+                0,
+                9,
+                1
+              ],
+              [
+                2,
+                29,
+                6,
+                1
+              ],
+              [
+                7,
+                7,
+                34,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                12
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5714285714285714,
+                "recall": 0.5454545454545454,
+                "f1-score": 0.5581395348837209,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7631578947368421,
+                "recall": 0.7631578947368421,
+                "f1-score": 0.7631578947368421,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.6938775510204082,
+                "recall": 0.7083333333333334,
+                "f1-score": 0.7010309278350515,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 14.0
+              },
+              "accuracy": 0.7131147540983607,
+              "macro avg": {
+                "precision": 0.7214017185821697,
+                "recall": 0.7185221576668945,
+                "f1-score": 0.7198678036496179,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7121110739377718,
+                "recall": 0.7131147540983607,
+                "f1-score": 0.7125291336354452,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "4": {
+          "segment": {
+            "accuracy_pct": 67.9012,
+            "macro_f1_pct": 67.6228,
+            "confusion_matrix": [
+              [
+                125,
+                31,
+                44,
+                10
+              ],
+              [
+                13,
+                227,
+                38,
+                49
+              ],
+              [
+                81,
+                42,
+                245,
+                8
+              ],
+              [
+                2,
+                20,
+                0,
+                118
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5656108597285068,
+                "recall": 0.5952380952380952,
+                "f1-score": 0.580046403712297,
+                "support": 210.0
+              },
+              "Passenger": {
+                "precision": 0.709375,
+                "recall": 0.6941896024464832,
+                "f1-score": 0.7017001545595054,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.7492354740061162,
+                "recall": 0.651595744680851,
+                "f1-score": 0.6970128022759602,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6378378378378379,
+                "recall": 0.8428571428571429,
+                "f1-score": 0.7261538461538461,
+                "support": 140.0
+              },
+              "accuracy": 0.6790123456790124,
+              "macro avg": {
+                "precision": 0.6655147928931152,
+                "recall": 0.6959701463056431,
+                "f1-score": 0.6762283016754022,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.6854261548590536,
+                "recall": 0.6790123456790124,
+                "f1-score": 0.6790161893996584,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 79.3388,
+            "macro_f1_pct": 78.0145,
+            "confusion_matrix": [
+              [
+                12,
+                4,
+                5,
+                0
+              ],
+              [
+                1,
+                31,
+                3,
+                3
+              ],
+              [
+                5,
+                3,
+                40,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                13
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6666666666666666,
+                "recall": 0.5714285714285714,
+                "f1-score": 0.6153846153846154,
+                "support": 21.0
+              },
+              "Passenger": {
+                "precision": 0.7948717948717948,
+                "recall": 0.8157894736842105,
+                "f1-score": 0.8051948051948052,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.8333333333333334,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.8125,
+                "recall": 0.9285714285714286,
+                "f1-score": 0.8666666666666667,
+                "support": 14.0
+              },
+              "accuracy": 0.7933884297520661,
+              "macro avg": {
+                "precision": 0.7768429487179487,
+                "recall": 0.7872807017543859,
+                "f1-score": 0.7801448551448552,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.7899184149184149,
+                "recall": 0.7933884297520661,
+                "f1-score": 0.7905273789571311,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "5": {
+          "segment": {
+            "accuracy_pct": 65.1929,
+            "macro_f1_pct": 64.1367,
+            "confusion_matrix": [
+              [
+                106,
+                18,
+                87,
+                9
+              ],
+              [
+                33,
+                227,
+                22,
+                45
+              ],
+              [
+                54,
+                52,
+                251,
+                19
+              ],
+              [
+                3,
+                25,
+                3,
+                109
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5408163265306123,
+                "recall": 0.4818181818181818,
+                "f1-score": 0.5096153846153846,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.7049689440993789,
+                "recall": 0.6941896024464832,
+                "f1-score": 0.699537750385208,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6914600550964187,
+                "recall": 0.6675531914893617,
+                "f1-score": 0.6792963464140731,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.5989010989010989,
+                "recall": 0.7785714285714286,
+                "f1-score": 0.6770186335403726,
+                "support": 140.0
+              },
+              "accuracy": 0.651928504233302,
+              "macro avg": {
+                "precision": 0.6340366061568772,
+                "recall": 0.6555331010813638,
+                "f1-score": 0.6413670287387596,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6522479502536583,
+                "recall": 0.651928504233302,
+                "f1-score": 0.650105610478543,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 71.5447,
+            "macro_f1_pct": 69.0773,
+            "confusion_matrix": [
+              [
+                9,
+                1,
+                12,
+                0
+              ],
+              [
+                1,
+                32,
+                3,
+                3
+              ],
+              [
+                2,
+                9,
+                37,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                10
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.75,
+                "recall": 0.4090909090909091,
+                "f1-score": 0.5294117647058824,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.6956521739130435,
+                "recall": 0.8205128205128205,
+                "f1-score": 0.7529411764705882,
+                "support": 39.0
+              },
+              "Tanker": {
+                "precision": 0.7115384615384616,
+                "recall": 0.7708333333333334,
+                "f1-score": 0.74,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.7692307692307693,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7407407407407407,
+                "support": 14.0
+              },
+              "accuracy": 0.7154471544715447,
+              "macro avg": {
+                "precision": 0.7316053511705686,
+                "recall": 0.6786806943056943,
+                "f1-score": 0.6907734204793028,
+                "support": 123.0
+              },
+              "weighted avg": {
+                "precision": 0.7199472496397205,
+                "recall": 0.7154471544715447,
+                "f1-score": 0.7065214233841685,
+                "support": 123.0
+              }
+            }
+          }
+        }
+      },
+      "overall_oof_segment_metrics": {
+        "accuracy_pct": 65.0614,
+        "macro_f1_pct": 64.3324,
+        "confusion_matrix": [
+          [
+            589,
+            92,
+            345,
+            64
+          ],
+          [
+            116,
+            1089,
+            196,
+            234
+          ],
+          [
+            325,
+            253,
+            1245,
+            57
+          ],
+          [
+            24,
+            125,
+            19,
+            522
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.5588235294117647,
+            "recall": 0.5403669724770642,
+            "f1-score": 0.5494402985074627,
+            "support": 1090.0
+          },
+          "Passenger": {
+            "precision": 0.6985246953175113,
+            "recall": 0.6660550458715596,
+            "f1-score": 0.6819035691922355,
+            "support": 1635.0
+          },
+          "Tanker": {
+            "precision": 0.6897506925207756,
+            "recall": 0.6622340425531915,
+            "f1-score": 0.6757123473541384,
+            "support": 1880.0
+          },
+          "Tug": {
+            "precision": 0.5952109464082098,
+            "recall": 0.7565217391304347,
+            "f1-score": 0.6662412252712189,
+            "support": 690.0
+          },
+          "accuracy": 0.6506137865911237,
+          "macro avg": {
+            "precision": 0.6355774659145653,
+            "recall": 0.6562944500080625,
+            "f1-score": 0.6433243600812639,
+            "support": 5295.0
+          },
+          "weighted avg": {
+            "precision": 0.6531883623916294,
+            "recall": 0.6506137865911237,
+            "f1-score": 0.6503962076421834,
+            "support": 5295.0
+          }
+        }
+      },
+      "overall_oof_recording_metrics": {
+        "accuracy_pct": 73.8916,
+        "macro_f1_pct": 72.2803,
+        "confusion_matrix": [
+          [
+            55,
+            9,
+            43,
+            2
+          ],
+          [
+            4,
+            155,
+            19,
+            13
+          ],
+          [
+            24,
+            30,
+            186,
+            0
+          ],
+          [
+            2,
+            12,
+            1,
+            54
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.6470588235294118,
+            "recall": 0.5045871559633027,
+            "f1-score": 0.5670103092783505,
+            "support": 109.0
+          },
+          "Passenger": {
+            "precision": 0.7524271844660194,
+            "recall": 0.8115183246073299,
+            "f1-score": 0.7808564231738035,
+            "support": 191.0
+          },
+          "Tanker": {
+            "precision": 0.7469879518072289,
+            "recall": 0.775,
+            "f1-score": 0.7607361963190185,
+            "support": 240.0
+          },
+          "Tug": {
+            "precision": 0.782608695652174,
+            "recall": 0.782608695652174,
+            "f1-score": 0.782608695652174,
+            "support": 69.0
+          },
+          "accuracy": 0.7389162561576355,
+          "macro avg": {
+            "precision": 0.7322706638637084,
+            "recall": 0.7184285440557016,
+            "f1-score": 0.7228029061058365,
+            "support": 609.0
+          },
+          "weighted avg": {
+            "precision": 0.7348441911846478,
+            "recall": 0.7389162561576355,
+            "f1-score": 0.7348512112546816,
+            "support": 609.0
+          }
+        }
+      }
+    },
+    "Scaled Logistic Regression": {
+      "folds": {
+        "1": {
+          "segment": {
+            "accuracy_pct": 62.2766,
+            "macro_f1_pct": 61.3561,
+            "confusion_matrix": [
+              [
+                117,
+                34,
+                61,
+                8
+              ],
+              [
+                27,
+                202,
+                58,
+                40
+              ],
+              [
+                69,
+                44,
+                252,
+                11
+              ],
+              [
+                21,
+                25,
+                3,
+                91
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5,
+                "recall": 0.5318181818181819,
+                "f1-score": 0.5154185022026432,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6622950819672131,
+                "recall": 0.617737003058104,
+                "f1-score": 0.6392405063291139,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6737967914438503,
+                "recall": 0.6702127659574468,
+                "f1-score": 0.672,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6066666666666667,
+                "recall": 0.65,
+                "f1-score": 0.6275862068965518,
+                "support": 140.0
+              },
+              "accuracy": 0.6227657572906867,
+              "macro avg": {
+                "precision": 0.6106896350194325,
+                "recall": 0.6174419877084332,
+                "f1-score": 0.6135613038570773,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6254481831792097,
+                "recall": 0.6227657572906867,
+                "f1-score": 0.6236667780053801,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 76.2295,
+            "macro_f1_pct": 74.7038,
+            "confusion_matrix": [
+              [
+                15,
+                3,
+                4,
+                0
+              ],
+              [
+                3,
+                30,
+                3,
+                2
+              ],
+              [
+                7,
+                3,
+                38,
+                0
+              ],
+              [
+                2,
+                2,
+                0,
+                10
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5555555555555556,
+                "recall": 0.6818181818181818,
+                "f1-score": 0.6122448979591837,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7894736842105263,
+                "recall": 0.7894736842105263,
+                "f1-score": 0.7894736842105263,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.8444444444444444,
+                "recall": 0.7916666666666666,
+                "f1-score": 0.8172043010752689,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.8333333333333334,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7692307692307693,
+                "support": 14.0
+              },
+              "accuracy": 0.7622950819672131,
+              "macro avg": {
+                "precision": 0.755701754385965,
+                "recall": 0.7443110617452723,
+                "f1-score": 0.747038413118937,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.773952641165756,
+                "recall": 0.7622950819672131,
+                "f1-score": 0.7661018440651288,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "2": {
+          "segment": {
+            "accuracy_pct": 59.7341,
+            "macro_f1_pct": 57.8487,
+            "confusion_matrix": [
+              [
+                138,
+                8,
+                46,
+                28
+              ],
+              [
+                22,
+                189,
+                52,
+                64
+              ],
+              [
+                69,
+                69,
+                231,
+                7
+              ],
+              [
+                28,
+                19,
+                12,
+                71
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5369649805447471,
+                "recall": 0.6272727272727273,
+                "f1-score": 0.5786163522012578,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6631578947368421,
+                "recall": 0.5779816513761468,
+                "f1-score": 0.6176470588235294,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.6774193548387096,
+                "recall": 0.6143617021276596,
+                "f1-score": 0.6443514644351465,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.4176470588235294,
+                "recall": 0.5461538461538461,
+                "f1-score": 0.47333333333333333,
+                "support": 130.0
+              },
+              "accuracy": 0.597340930674264,
+              "macro avg": {
+                "precision": 0.573797322235957,
+                "recall": 0.591442481732595,
+                "f1-score": 0.5784870521983168,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.611575234914725,
+                "recall": 0.597340930674264,
+                "f1-score": 0.6012114621847287,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 67.7686,
+            "macro_f1_pct": 65.3333,
+            "confusion_matrix": [
+              [
+                17,
+                0,
+                4,
+                1
+              ],
+              [
+                2,
+                24,
+                4,
+                8
+              ],
+              [
+                7,
+                8,
+                33,
+                0
+              ],
+              [
+                2,
+                2,
+                1,
+                8
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6071428571428571,
+                "recall": 0.7727272727272727,
+                "f1-score": 0.68,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7058823529411765,
+                "recall": 0.631578947368421,
+                "f1-score": 0.6666666666666666,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.7857142857142857,
+                "recall": 0.6875,
+                "f1-score": 0.7333333333333333,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.47058823529411764,
+                "recall": 0.6153846153846154,
+                "f1-score": 0.5333333333333333,
+                "support": 13.0
+              },
+              "accuracy": 0.6776859504132231,
+              "macro avg": {
+                "precision": 0.6423319327731093,
+                "recall": 0.6767977088700773,
+                "f1-score": 0.6533333333333333,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.6943190499340233,
+                "recall": 0.6776859504132231,
+                "f1-score": 0.6812121212121213,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "3": {
+          "segment": {
+            "accuracy_pct": 65.381,
+            "macro_f1_pct": 65.5299,
+            "confusion_matrix": [
+              [
+                134,
+                19,
+                53,
+                14
+              ],
+              [
+                57,
+                207,
+                40,
+                23
+              ],
+              [
+                71,
+                46,
+                249,
+                10
+              ],
+              [
+                9,
+                24,
+                2,
+                105
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.4944649446494465,
+                "recall": 0.6090909090909091,
+                "f1-score": 0.5458248472505092,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6993243243243243,
+                "recall": 0.6330275229357798,
+                "f1-score": 0.6645264847512039,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.7238372093023255,
+                "recall": 0.6622340425531915,
+                "f1-score": 0.6916666666666667,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6907894736842105,
+                "recall": 0.75,
+                "f1-score": 0.7191780821917808,
+                "support": 140.0
+              },
+              "accuracy": 0.6538099717779868,
+              "macro avg": {
+                "precision": 0.6521039879900767,
+                "recall": 0.6635881186449701,
+                "f1-score": 0.6552990202150402,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6644728681941637,
+                "recall": 0.6538099717779868,
+                "f1-score": 0.6567575024292303,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 72.9508,
+            "macro_f1_pct": 73.1673,
+            "confusion_matrix": [
+              [
+                15,
+                0,
+                5,
+                2
+              ],
+              [
+                6,
+                27,
+                4,
+                1
+              ],
+              [
+                8,
+                5,
+                35,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                12
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5172413793103449,
+                "recall": 0.6818181818181818,
+                "f1-score": 0.5882352941176471,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7941176470588235,
+                "recall": 0.7105263157894737,
+                "f1-score": 0.75,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.7954545454545454,
+                "recall": 0.7291666666666666,
+                "f1-score": 0.7608695652173914,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.8,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8275862068965517,
+                "support": 14.0
+              },
+              "accuracy": 0.7295081967213115,
+              "macro avg": {
+                "precision": 0.7267033929559283,
+                "recall": 0.7446635053542948,
+                "f1-score": 0.7316727665578975,
+                "support": 122.0
+              },
+              "weighted avg": {
+                "precision": 0.7453901566793529,
+                "recall": 0.7295081967213115,
+                "f1-score": 0.7340092007997929,
+                "support": 122.0
+              }
+            }
+          }
+        },
+        "4": {
+          "segment": {
+            "accuracy_pct": 69.5157,
+            "macro_f1_pct": 69.3259,
+            "confusion_matrix": [
+              [
+                135,
+                24,
+                32,
+                19
+              ],
+              [
+                31,
+                206,
+                50,
+                40
+              ],
+              [
+                51,
+                48,
+                268,
+                9
+              ],
+              [
+                9,
+                6,
+                2,
+                123
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5973451327433629,
+                "recall": 0.6428571428571429,
+                "f1-score": 0.6192660550458715,
+                "support": 210.0
+              },
+              "Passenger": {
+                "precision": 0.7253521126760564,
+                "recall": 0.6299694189602446,
+                "f1-score": 0.67430441898527,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.7613636363636364,
+                "recall": 0.7127659574468085,
+                "f1-score": 0.7362637362637363,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.643979057591623,
+                "recall": 0.8785714285714286,
+                "f1-score": 0.743202416918429,
+                "support": 140.0
+              },
+              "accuracy": 0.6951566951566952,
+              "macro avg": {
+                "precision": 0.6820099848436696,
+                "recall": 0.7160409869589062,
+                "f1-score": 0.6932591568033266,
+                "support": 1053.0
+              },
+              "weighted avg": {
+                "precision": 0.7018636410795167,
+                "recall": 0.6951566951566952,
+                "f1-score": 0.6946124594221854,
+                "support": 1053.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 85.124,
+            "macro_f1_pct": 83.7335,
+            "confusion_matrix": [
+              [
+                16,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                31,
+                3,
+                4
+              ],
+              [
+                4,
+                1,
+                42,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                14
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.8,
+                "recall": 0.7619047619047619,
+                "f1-score": 0.7804878048780488,
+                "support": 21.0
+              },
+              "Passenger": {
+                "precision": 0.9117647058823529,
+                "recall": 0.8157894736842105,
+                "f1-score": 0.8611111111111112,
+                "support": 38.0
+              },
+              "Tanker": {
+                "precision": 0.8936170212765957,
+                "recall": 0.875,
+                "f1-score": 0.8842105263157894,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.7,
+                "recall": 1.0,
+                "f1-score": 0.8235294117647058,
+                "support": 14.0
+              },
+              "accuracy": 0.8512396694214877,
+              "macro avg": {
+                "precision": 0.8263454317897372,
+                "recall": 0.8631735588972431,
+                "f1-score": 0.8373347135174138,
+                "support": 121.0
+              },
+              "weighted avg": {
+                "precision": 0.860666742519058,
+                "recall": 0.8512396694214877,
+                "f1-score": 0.8519337450621902,
+                "support": 121.0
+              }
+            }
+          }
+        },
+        "5": {
+          "segment": {
+            "accuracy_pct": 66.698,
+            "macro_f1_pct": 66.4362,
+            "confusion_matrix": [
+              [
+                127,
+                25,
+                49,
+                19
+              ],
+              [
+                29,
+                243,
+                23,
+                32
+              ],
+              [
+                48,
+                86,
+                226,
+                16
+              ],
+              [
+                13,
+                11,
+                3,
+                113
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.5852534562211982,
+                "recall": 0.5772727272727273,
+                "f1-score": 0.5812356979405034,
+                "support": 220.0
+              },
+              "Passenger": {
+                "precision": 0.6657534246575343,
+                "recall": 0.7431192660550459,
+                "f1-score": 0.7023121387283237,
+                "support": 327.0
+              },
+              "Tanker": {
+                "precision": 0.7508305647840532,
+                "recall": 0.601063829787234,
+                "f1-score": 0.6676514032496307,
+                "support": 376.0
+              },
+              "Tug": {
+                "precision": 0.6277777777777778,
+                "recall": 0.8071428571428572,
+                "f1-score": 0.70625,
+                "support": 140.0
+              },
+              "accuracy": 0.6669802445907808,
+              "macro avg": {
+                "precision": 0.6574038058601409,
+                "recall": 0.682149670064466,
+                "f1-score": 0.6643623099796145,
+                "support": 1063.0
+              },
+              "weighted avg": {
+                "precision": 0.6741846768385421,
+                "recall": 0.6669802445907808,
+                "f1-score": 0.6655125592972094,
+                "support": 1063.0
+              }
+            }
+          },
+          "recording": {
+            "accuracy_pct": 75.6098,
+            "macro_f1_pct": 75.4465,
+            "confusion_matrix": [
+              [
+                14,
+                1,
+                6,
+                1
+              ],
+              [
+                1,
+                36,
+                1,
+                1
+              ],
+              [
+                5,
+                11,
+                31,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                12
+              ]
+            ],
+            "classification_report": {
+              "Cargo": {
+                "precision": 0.6666666666666666,
+                "recall": 0.6363636363636364,
+                "f1-score": 0.6511627906976745,
+                "support": 22.0
+              },
+              "Passenger": {
+                "precision": 0.7346938775510204,
+                "recall": 0.9230769230769231,
+                "f1-score": 0.8181818181818182,
+                "support": 39.0
+              },
+              "Tanker": {
+                "precision": 0.8157894736842105,
+                "recall": 0.6458333333333334,
+                "f1-score": 0.7209302325581395,
+                "support": 48.0
+              },
+              "Tug": {
+                "precision": 0.8,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8275862068965517,
+                "support": 14.0
+              },
+              "accuracy": 0.7560975609756098,
+              "macro avg": {
+                "precision": 0.7542875044754744,
+                "recall": 0.7656041874791876,
+                "f1-score": 0.7544652620835459,
+                "support": 123.0
+              },
+              "weighted avg": {
+                "precision": 0.7616066880325086,
+                "recall": 0.7560975609756098,
+                "f1-score": 0.7514270761283104,
+                "support": 123.0
+              }
+            }
+          }
+        }
+      },
+      "overall_oof_segment_metrics": {
+        "accuracy_pct": 64.7214,
+        "macro_f1_pct": 64.1686,
+        "confusion_matrix": [
+          [
+            651,
+            110,
+            241,
+            88
+          ],
+          [
+            166,
+            1047,
+            223,
+            199
+          ],
+          [
+            308,
+            293,
+            1226,
+            53
+          ],
+          [
+            80,
+            85,
+            22,
+            503
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.5402489626556016,
+            "recall": 0.5972477064220183,
+            "f1-score": 0.5673202614379085,
+            "support": 1090.0
+          },
+          "Passenger": {
+            "precision": 0.6820846905537459,
+            "recall": 0.6403669724770642,
+            "f1-score": 0.6605678233438486,
+            "support": 1635.0
+          },
+          "Tanker": {
+            "precision": 0.7161214953271028,
+            "recall": 0.652127659574468,
+            "f1-score": 0.6826280623608018,
+            "support": 1880.0
+          },
+          "Tug": {
+            "precision": 0.5966785290628707,
+            "recall": 0.7289855072463768,
+            "f1-score": 0.6562296151337247,
+            "support": 690.0
+          },
+          "accuracy": 0.6472143531633616,
+          "macro avg": {
+            "precision": 0.6337834193998302,
+            "recall": 0.6546819614299818,
+            "f1-score": 0.6416864405690709,
+            "support": 5295.0
+          },
+          "weighted avg": {
+            "precision": 0.6538425749987373,
+            "recall": 0.6472143531633616,
+            "f1-score": 0.6486395973210747,
+            "support": 5295.0
+          }
+        }
+      },
+      "overall_oof_recording_metrics": {
+        "accuracy_pct": 75.5337,
+        "macro_f1_pct": 74.4728,
+        "confusion_matrix": [
+          [
+            77,
+            6,
+            21,
+            5
+          ],
+          [
+            12,
+            148,
+            15,
+            16
+          ],
+          [
+            31,
+            28,
+            179,
+            2
+          ],
+          [
+            5,
+            7,
+            1,
+            56
+          ]
+        ],
+        "classification_report": {
+          "Cargo": {
+            "precision": 0.616,
+            "recall": 0.7064220183486238,
+            "f1-score": 0.6581196581196581,
+            "support": 109.0
+          },
+          "Passenger": {
+            "precision": 0.783068783068783,
+            "recall": 0.774869109947644,
+            "f1-score": 0.7789473684210526,
+            "support": 191.0
+          },
+          "Tanker": {
+            "precision": 0.8287037037037037,
+            "recall": 0.7458333333333333,
+            "f1-score": 0.7850877192982456,
+            "support": 240.0
+          },
+          "Tug": {
+            "precision": 0.7088607594936709,
+            "recall": 0.8115942028985508,
+            "f1-score": 0.7567567567567568,
+            "support": 69.0
+          },
+          "accuracy": 0.7553366174055829,
+          "macro avg": {
+            "precision": 0.7341583115665393,
+            "recall": 0.759679666132038,
+            "f1-score": 0.7447278756489284,
+            "support": 609.0
+          },
+          "weighted avg": {
+            "precision": 0.7627428881118058,
+            "recall": 0.7553366174055829,
+            "f1-score": 0.7572270261925435,
+            "support": 609.0
+          }
+        }
+      }
+    }
+  },
+  "fold_assignments": {
+    "1": {
+      "train_recordings": 487,
+      "test_recordings": 122,
+      "test_segments": 1063,
+      "test_recordings_by_class": {
+        "Cargo": 22,
+        "Passenger": 38,
+        "Tanker": 48,
+        "Tug": 14
+      }
+    },
+    "2": {
+      "train_recordings": 488,
+      "test_recordings": 121,
+      "test_segments": 1053,
+      "test_recordings_by_class": {
+        "Cargo": 22,
+        "Passenger": 38,
+        "Tanker": 48,
+        "Tug": 13
+      }
+    },
+    "3": {
+      "train_recordings": 487,
+      "test_recordings": 122,
+      "test_segments": 1063,
+      "test_recordings_by_class": {
+        "Cargo": 22,
+        "Passenger": 38,
+        "Tanker": 48,
+        "Tug": 14
+      }
+    },
+    "4": {
+      "train_recordings": 488,
+      "test_recordings": 121,
+      "test_segments": 1053,
+      "test_recordings_by_class": {
+        "Cargo": 21,
+        "Passenger": 38,
+        "Tanker": 48,
+        "Tug": 14
+      }
+    },
+    "5": {
+      "train_recordings": 486,
+      "test_recordings": 123,
+      "test_segments": 1063,
+      "test_recordings_by_class": {
+        "Cargo": 22,
+        "Passenger": 39,
+        "Tanker": 48,
+        "Tug": 14
+      }
+    }
+  },
+  "started_unix": 1796543136.1284847,
+  "finished_unix": 1796543348.6725702,
+  "elapsed_seconds": 212.54
+}

@@ -1,0 +1,402 @@
+{
+  "wav_count": 609,
+  "class_counts": {
+    "Cargo": 109,
+    "Passenger": 191,
+    "Tanker": 240,
+    "Tug": 69
+  },
+  "missing_wavs": [],
+  "size_mismatches": [],
+  "formats": {
+    "32000Hz/1ch/FLOAT": 605,
+    "32000Hz/1ch/PCM_24": 4
+  },
+  "total_duration_hours": 47.22083333333333,
+  "duration_min_sec": 6.0,
+  "duration_max_sec": 1887.0,
+  "local_wavs": 63,
+  "mapped_local_wavs": 63,
+  "byte_identical_local_copies": 63,
+  "local_unmatched": [],
+  "local_comparison": [
+    {
+      "local": "Cargo\\103.wav",
+      "source": "Cargo/20171214d-103/103.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\110.wav",
+      "source": "Cargo/20171215d-110/110.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\15.wav",
+      "source": "Cargo/20171114b-15/15.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\27.wav",
+      "source": "Cargo/20171118-27/27.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\38.wav",
+      "source": "Cargo/20171122d-38/38.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\41.wav",
+      "source": "Cargo/20171124a-41/41.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\44.wav",
+      "source": "Cargo/20171125-44/44.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\62.wav",
+      "source": "Cargo/20171202b-62/62.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\69.wav",
+      "source": "Cargo/20171205-69/69.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\78.wav",
+      "source": "Cargo/20171206e-78/78.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\96.wav",
+      "source": "Cargo/20171213b-96/96.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Cargo\\99.wav",
+      "source": "Cargo/20171213f-99/99.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\1.wav",
+      "source": "Passenger/20160505-1/1.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\12.wav",
+      "source": "Passenger/20160528-12/12.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\14.wav",
+      "source": "Passenger/20160601c-14/14.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\16.wav",
+      "source": "Passenger/20160604-16/16.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\17.wav",
+      "source": "Passenger/20160606-17/17.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\23.wav",
+      "source": "Passenger/20160629a-23/23.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\27.wav",
+      "source": "Passenger/20160724a-27/27.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\29.wav",
+      "source": "Passenger/20160727-29/29.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\30.wav",
+      "source": "Passenger/20160806-30/30.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\31.wav",
+      "source": "Passenger/20160807a-31/31.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\32.wav",
+      "source": "Passenger/20160813a-32/32.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\33.wav",
+      "source": "Passenger/20160820a-33/33.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\37.wav",
+      "source": "Passenger/20160827-37/37.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\4.wav",
+      "source": "Passenger/20160507a-4/4.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\41.wav",
+      "source": "Passenger/20160909-41/41.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\5.wav",
+      "source": "Passenger/20160507b-5/5.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\50.wav",
+      "source": "Passenger/20161214-50/50.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\6.wav",
+      "source": "Passenger/20160507c-6/6.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\8.wav",
+      "source": "Passenger/20160515-8/8.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Passengership\\9.wav",
+      "source": "Passenger/20160516a-9/9.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\10.wav",
+      "source": "Tanker/20160602a-10/10.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\12.wav",
+      "source": "Tanker/20160612-12/12.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\13.wav",
+      "source": "Tanker/20160613-13/13.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\14.wav",
+      "source": "Tanker/20160615-14/14.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\18.wav",
+      "source": "Tanker/20160619a-18/18.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\19.wav",
+      "source": "Tanker/20160625-19/19.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\2.wav",
+      "source": "Tanker/20160511-2/2.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\20.wav",
+      "source": "Tanker/20160702-20/20.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\21.wav",
+      "source": "Tanker/20160703-21/21.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\24.wav",
+      "source": "Tanker/20160710a-24/24.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\29.wav",
+      "source": "Tanker/20160810-29/29.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\30.wav",
+      "source": "Tanker/20160810a-30/30.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\32.wav",
+      "source": "Tanker/20160829-32/32.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\33.wav",
+      "source": "Tanker/20160831-33/33.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\35.wav",
+      "source": "Tanker/20160906-35/35.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\38.wav",
+      "source": "Tanker/20160924-38/38.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\39.wav",
+      "source": "Tanker/20160927-39/39.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\41.wav",
+      "source": "Tanker/20161005-41/41.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\42.wav",
+      "source": "Tanker/20161009-42/42.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\43.wav",
+      "source": "Tanker/20161021-43/43.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\47.wav",
+      "source": "Tanker/20161030-47/47.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\48.wav",
+      "source": "Tanker/20161101-48/48.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\49.wav",
+      "source": "Tanker/20161101a-49/49.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\5.wav",
+      "source": "Tanker/20160519-5/5.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\50.wav",
+      "source": "Tanker/20161106-50/50.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\6.wav",
+      "source": "Tanker/20160526-6/6.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\8.wav",
+      "source": "Tanker/20160601-8/8.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tanker\\9.wav",
+      "source": "Tanker/20160602-9/9.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tug\\40.wav",
+      "source": "Tug/20171203a-40/40.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tug\\49.wav",
+      "source": "Tug/20171210-49/49.wav",
+      "same_size": true,
+      "sha256_match": true
+    },
+    {
+      "local": "Tug\\9.wav",
+      "source": "Tug/20171115-9/9.wav",
+      "same_size": true,
+      "sha256_match": true
+    }
+  ]
+}
